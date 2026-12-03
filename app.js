@@ -680,6 +680,44 @@ renderStores();
 }
 
 
+window.shareStore = async function(slug){
+
+if(!slug){
+alert("رابط المتجر غير متاح");
+return;
+}
+
+const link=window.location.origin+
+window.location.pathname+
+"?store="+encodeURIComponent(slug);
+
+try{
+
+if(navigator.share){
+
+await navigator.share({
+title:"متجر على المرصة",
+text:"اكتشف هذا المتجر على المرصة",
+url:link
+});
+
+}else{
+
+await navigator.clipboard.writeText(link);
+alert("تم نسخ رابط المتجر بنجاح");
+
+}
+
+}catch(e){
+
+if(e.name==="AbortError")return;
+
+prompt("انسخ رابط المتجر:",link);
+
+}
+
+};
+               
 
 window.openStore=async function(id){
 
@@ -744,6 +782,11 @@ const logo=s.logo_url
 :`<div style="width:104px;height:104px;border-radius:24px;border:5px solid white;background:${primary};display:flex;align-items:center;justify-content:center;font-size:48px;box-shadow:0 5px 20px #0002">🏬</div>`;
 
 const phone=String(s.phone||"").replace(/\D/g,"");
+  const shareButton=`
+<button onclick="shareStore('${esc(s.slug)}')"
+style="flex:1;min-width:130px;background:${accent};color:#222;border:0;padding:13px;border-radius:12px;font-weight:bold">
+📤 مشاركة المتجر
+</button>`;
 
 $("modalbody").innerHTML=`
 <div style="background:#f7f8f7;overflow:hidden;border-radius:16px">
@@ -790,6 +833,8 @@ ${phone?`
 style="flex:1;min-width:130px;text-align:center;text-decoration:none;background:${primary};color:white;padding:13px;border-radius:12px;font-weight:bold">
 واتساب المتجر
 </a>`:""}
+
+${shareButton}
 
 <button onclick="closeModal()"
 style="flex:1;min-width:100px;background:white;color:${primary};border:1px solid ${primary};padding:13px;border-radius:12px">
