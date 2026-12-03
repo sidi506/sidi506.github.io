@@ -79,7 +79,11 @@ const storeButton=storeResult.data?
 `<button class="btn" onclick="openStore('${esc(storeResult.data.id)}')">
 🏪 زيارة متجر البائع
 </button>`:"";
-  
+  const shareButton=`
+<button class="btn"
+onclick="shareProduct('${esc(p.id)}')">
+📤 مشاركة المنتج
+</button>`;
 const images=Array.isArray(p.image_urls)&&p.image_urls.length
 ?p.image_urls.filter(Boolean)
 :(p.image_url?[p.image_url]:[]);
@@ -122,6 +126,7 @@ ${phone?`
 href="https://wa.me/${phone}">${t.contact}</a>`:""}
 
 ${storeButton}
+${shareButton}
 
 <a class="btn map" target="_blank" rel="noopener"
 href="${mapUrl}">${t.map}</a>
@@ -717,7 +722,54 @@ prompt("انسخ رابط المتجر:",link);
 }
 
 };
-               
+
+
+window.shareProduct = async function(id){
+
+const p=products?.find(x=>String(x.id)===String(id));
+
+if(!p){
+alert("المنتج غير متاح");
+return;
+}
+
+const link=window.location.origin+
+window.location.pathname+
+"?product="+encodeURIComponent(p.id);
+
+const message=
+"شاهد هذا المنتج على المرصة:\n"+
+p.title+"\n"+
+"السعر: "+p.price+" أوقية\n"+
+link;
+
+try{
+
+if(navigator.share){
+
+await navigator.share({
+title:p.title,
+text:message,
+url:link
+});
+
+}else{
+
+await navigator.clipboard.writeText(message);
+alert("تم نسخ رابط ومعلومات المنتج");
+
+}
+
+}catch(e){
+
+if(e.name==="AbortError")return;
+
+prompt("انسخ معلومات المنتج:",message);
+
+}
+
+};
+
 
 window.openStore=async function(id){
 
