@@ -1425,18 +1425,46 @@ btn.textContent="حفظ التعديلات";
 
 loadStores();
 
-// ===== فتح المتجر مباشرة عبر الرابط =====
+
+// ===== فتح المتجر أو المنتج مباشرة عبر الرابط =====
 
 (async function(){
 
 const params=new URLSearchParams(window.location.search);
-const slug=params.get("store");
 
-if(!slug)return;
+const productId=params.get("product");
+const storeSlug=params.get("store");
+
+try{
+
+if(productId){
+
+const r=await sb.from("products")
+.select("*")
+.eq("id",productId)
+.maybeSingle();
+
+if(r.error||!r.data){
+alert("هذا المنتج غير متاح حالياً");
+return;
+}
+
+if(!Array.isArray(products))products=[];
+
+if(!products.some(p=>String(p.id)===String(r.data.id))){
+products.push(r.data);
+}
+
+window.openProduct(r.data.id);
+return;
+
+}
+
+if(storeSlug){
 
 const r=await sb.from("seller_stores")
 .select("id")
-.eq("slug",slug)
+.eq("slug",storeSlug)
 .eq("is_published",true)
 .eq("is_suspended",false)
 .maybeSingle();
@@ -1447,6 +1475,15 @@ return;
 }
 
 window.openStore(r.data.id);
+
+}
+
+}catch(e){
+
+console.error(e);
+alert("تعذر فتح الرابط حالياً");
+
+}
 
 })();
 
