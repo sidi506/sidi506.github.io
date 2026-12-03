@@ -68,6 +68,16 @@ const mapUrl="https://www.google.com/maps/search/?api=1&query="+
 encodeURIComponent((p.place?p.place+" ":"")+cityEn+" Mauritania");
 
 const phone=String(p.phone||"").replace(/\D/g,"");
+  const productLink=window.location.origin+
+window.location.pathname+
+"?product="+encodeURIComponent(p.id);
+
+const contactMessage=
+"السلام عليكم، أنا مهتم بمنتجكم:\n"+
+"📦 "+p.title+"\n"+
+"💰 السعر: "+p.price+" "+t.cur+"\n"+
+"🔗 "+productLink;
+  
 const storeResult=await sb.from("seller_stores")
 .select("id")
 .eq("user_id",p.user_id)
@@ -121,9 +131,11 @@ ${gallery}
 
 <div class="place">📍 ${esc(where)}</div>
 
+
 ${phone?`
 <a class="btn" target="_blank" rel="noopener"
-href="https://wa.me/${phone}">${t.contact}</a>`:""}
+href="https://wa.me/${phone}?text=${encodeURIComponent(contactMessage)}">${t.contact}</a>`:""}
+
 
 ${storeButton}
 ${shareButton}
