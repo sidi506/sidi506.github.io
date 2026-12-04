@@ -1,5 +1,6 @@
 (function(){
 var css='.product-details{display:flex;flex-wrap:wrap;gap:8px}'+
+'.product-details>.price{flex:0 0 auto}'+
 '.product-details>*{flex:1 1 100%;min-width:0}'+
 '.product-details>a.btn:not(.map){background:#075b35;box-shadow:none;margin:0;padding:14px 12px;font-size:16px}'+
 '.product-details>button.btn,.product-details>a.btn.map{flex:1 1 30%;width:auto;margin:0;padding:10px 6px;font-size:13px;background:#fff!important;color:#075b35!important;border:1.5px solid #075b35;box-shadow:none}';
