@@ -136,10 +136,10 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     try {
-      document.title = "المرصة";
-      T.ar.title = "المرصة";
-      T.fr.title = "Al Marsa · marché local";
-      T.en.title = "Al Marsa · Local Market";
+      document.title = "SENVO";
+      T.ar.title = "SENVO";
+      T.fr.title = "SENVO · marché local";
+      T.en.title = "SENVO · Local Market";
       render();
     } catch (e) {}
   });
