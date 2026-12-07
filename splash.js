@@ -112,10 +112,10 @@
 
   var img = document.createElement("img");
   img.src = "./file_00000000633081f48fe9f68514d3da35.png";
-  img.alt = "المرصة";
+  img.alt = "SENVO";
 
   var title = document.createElement("h1");
-  title.textContent = "المرصة";
+  title.textContent = "SENVO";
 
   var subtitle = document.createElement("p");
   subtitle.textContent = sub[l];
