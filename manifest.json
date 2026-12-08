@@ -8,8 +8,8 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#07672f",
-  "theme_color": "#0a7d3b",
+  "background_color": "#07152F",
+"theme_color": "#0755D9",
   "icons": [
     {
       "src": "icon-maskable-512.png",
