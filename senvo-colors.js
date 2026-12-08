@@ -48,8 +48,10 @@
       if (h >= 70 && h <= 180) {
         h = BLUE + (h - 150) * 0.25;
         if (l < 0.5) l = Math.min(0.5, l * 1.4);
-      } else if (h >= 30 && h < 70 && s > 0.3) h = ORANGE;
-      else return null;
+      } else if (h >= 30 && h < 70 && s > 0.3) {
+        h = ORANGE;
+        s = Math.max(s, 0.9);
+      } else return null;
       return fromHsl(h, s, l);
     }
 
@@ -127,8 +129,27 @@
       }).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
     }
 
+    function fixInline(el) {
+      var v = el.getAttribute("style");
+      var n = fix(v);
+      if (n !== v) el.setAttribute("style", n);
+    }
+
+    function watchInline(el) {
+      if (!el) return;
+      fixInline(el);
+      if (typeof MutationObserver !== "undefined") {
+        new MutationObserver(function () {
+          fixInline(el);
+        }).observe(el, { attributes: true, attributeFilter: ["style"] });
+      }
+    }
+
+    watchInline(document.documentElement);
+
     document.addEventListener("DOMContentLoaded", function () {
       try {
+        watchInline(document.body);
         walk(document.documentElement);
         var meta = document.querySelector('meta[name="theme-color"]');
         if (meta) fixMeta(meta);
