@@ -111,7 +111,7 @@
   el.id = "sp";
 
   var img = document.createElement("img");
-  img.src = "./file_00000000633081f48fe9f68514d3da35.png";
+  img.src = "icon-maskable-512.png";
   img.alt = "SENVO";
 
   var title = document.createElement("h1");
