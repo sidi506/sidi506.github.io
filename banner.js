@@ -14,6 +14,7 @@ async function init(){
 
   var st=document.createElement("style");
   st.textContent=
+    "#senvo-banner{margin-bottom:26px!important}"+
   "#senvo-banner{position:relative;margin:12px;border-radius:16px;overflow:hidden;background:#07152F;direction:ltr}"+
   "#senvo-banner .sb-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}"+
   "#senvo-banner .sb-track::-webkit-scrollbar{display:none}"+
