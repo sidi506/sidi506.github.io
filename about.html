@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SENVO</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:#F1F5FB;color:#07152F}
+.top{background:linear-gradient(180deg,#0755D9,#0946B6);color:#fff;padding:22px 16px 70px;text-align:center}
+.top img{width:84px;height:84px;border-radius:22px;background:#fff;box-shadow:0 6px 16px rgba(7,21,47,.35)}
+.top h2{margin:10px 0 0;font-size:26px;letter-spacing:1px}
+.langs{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.langs button{border:1px solid rgba(255,255,255,.6);background:transparent;color:#fff;border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px}
+.langs button.on{background:#FF7900;border-color:#FF7900}
+.card{background:#fff;margin:-48px 14px 14px;border-radius:20px;padding:20px;box-shadow:0 10px 26px rgba(7,21,47,.15)}
+.card h1{margin:0 0 10px;font-size:22px;color:#0755D9}
+.card p{margin:0;line-height:1.9;font-size:16px}
+.box{margin-top:16px;background:#EAF2FF;border-radius:14px;padding:14px}
+.box small{display:block;color:#0755D9;font-weight:700;margin-bottom:4px}
+.box b{font-size:17px}
+.wa{display:block;margin-top:18px;background:#25D366;color:#fff;text-align:center;text-decoration:none;font-weight:800;border-radius:14px;padding:14px;font-size:17px}
+.back{display:block;text-align:center;margin:6px 14px 30px;color:#0755D9;font-weight:700;text-decoration:none;padding:12px}
+</style>
+</head>
+<body>
+<div class="top">
+<img src="icon-maskable-512.png" alt="SENVO" onerror="this.style.display='none'">
+<h2>SENVO</h2>
+<div class="langs">
+<button data-l="ar">عربي</button>
+<button data-l="fr">FR</button>
+<button data-l="en">EN</button>
+</div>
+</div>
+
+<div class="card">
+<h1 id="t"></h1>
+<p id="p"></p>
+<div class="box"><small id="l1"></small><b dir="ltr">Abou Oumar Ndiaye</b></div>
+<div class="box"><small id="l2"></small><b id="c"></b></div>
+<div class="box"><small id="l3"></small><b dir="ltr">+222 44 24 12 10</b></div>
+<a class="wa" id="w" href="https://wa.me/22244241210" target="_blank" rel="noopener"></a>
+</div>
+<a class="back" id="b" href="./"></a>
+
+<script>
+var D={
+ar:{dir:"rtl",t:"من نحن",
+p:"SENVO منصة موريتانية للبيع والشراء، تجمع المتاجر والمنتجات والخدمات والعقارات في مكان واحد. نمنح كل تاجر متجراً بنفسه ورابطاً خاصاً يشاركه مع زبائنه على واتساب، مجاناً. هدفنا أن يصل المنتج الموريتاني إلى الزبون بسهولة وثقة.",
+l1:"المؤسس",l2:"نعمل في",c:"نواكشوط • نواذيبو",l3:"رقم التواصل",w:"تواصل معنا على واتساب",b:"العودة إلى SENVO"},
+fr:{dir:"ltr",t:"À propos",
+p:"SENVO est une plateforme mauritanienne d'achat et de vente qui réunit boutiques, produits, services et immobilier au même endroit. Chaque commerçant obtient gratuitement sa propre boutique et un lien personnel à partager avec ses clients sur WhatsApp. Notre but : que le produit mauritanien arrive au client simplement et en confiance.",
+l1:"Fondateur",l2:"Nous sommes à",c:"Nouakchott • Nouadhibou",l3:"Numéro de contact",w:"Nous écrire sur WhatsApp",b:"Retour à SENVO"},
+en:{dir:"ltr",t:"About us",
+p:"SENVO is a Mauritanian buying and selling platform that brings shops, products, services and real estate together in one place. Every merchant gets their own shop and a personal link to share with customers on WhatsApp, for free. Our goal is to help Mauritanian products reach customers easily and with trust.",
+l1:"Founder",l2:"We work in",c:"Nouakchott • Nouadhibou",l3:"Contact number",w:"Message us on WhatsApp",b:"Back to SENVO"}
+};
+function show(l){
+  var d=D[l]||D.ar;
+  document.documentElement.lang=l;
+  document.documentElement.dir=d.dir;
+  document.getElementById("t").textContent=d.t;
+  document.getElementById("p").textContent=d.p;
+  document.getElementById("l1").textContent=d.l1;
+  document.getElementById("l2").textContent=d.l2;
+  document.getElementById("c").textContent=d.c;
+  document.getElementById("l3").textContent=d.l3;
+  document.getElementById("w").textContent=d.w;
+  document.getElementById("b").textContent=d.b;
+  var bs=document.querySelectorAll(".langs button");
+  for(var i=0;i<bs.length;i++){bs[i].className=(bs[i].getAttribute("data-l")===l)?"on":""}
+}
+var cur="ar";
+try{cur=localStorage.getItem("lang")||"ar"}catch(e){}
+if(!D[cur])cur="ar";
+var bs=document.querySelectorAll(".langs button");
+for(var i=0;i<bs.length;i++){
+  bs[i].addEventListener("click",function(){show(this.getAttribute("data-l"))});
+}
+show(cur);
+</script>
+</body>
+  </html>
