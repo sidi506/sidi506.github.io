@@ -11,6 +11,7 @@ var svg="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 72' preserveAs
 var css=
 ".senvo-hdr{background:linear-gradient(180deg,#0755D9 0%,#0946B6 60%,#0946B6 100%)!important;border-bottom:0!important}"+
 "#senvo-banner{box-shadow:0 12px 26px rgba(7,21,47,.38)!important}"+
+  "#senvo-banner{margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important;border-radius:0 0 26px 26px!important}"+
 "#senvo-banner::before{content:'';position:absolute;left:0;right:0;top:0;height:clamp(44px,15vw,72px);z-index:3;pointer-events:none;"+
 "background:url(\"data:image/svg+xml,"+encodeURIComponent(svg)+"\") no-repeat;background-size:100% 100%}";
 
