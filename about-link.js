@@ -7,7 +7,7 @@ function init(){
   var a=document.createElement("a");
   a.id="senvo-about";
   a.href="about.html";
-  a.style.cssText="display:flex;align-items:center;justify-content:center;gap:6px;width:max-content;max-width:calc(100% - 28px);margin:-14px auto 10px;padding:7px 16px;background:#fff;color:#0755D9;font-weight:700;font-size:13px;text-decoration:none;border-radius:999px;border:1px solid #D2E2FF;box-shadow:0 3px 10px rgba(7,85,217,.15);position:relative;z-index:3";
+  a.style.cssText="display:flex;align-items:center;justify-content:center;gap:6px;width:max-content;max-width:calc(100% - 28px);margin:4px auto 22px;padding:7px 16px;background:#fff;color:#0755D9;font-weight:700;font-size:13px;text-decoration:none;border-radius:999px;border:1px solid #D2E2FF;box-shadow:0 3px 10px rgba(7,85,217,.15);position:relative;z-index:3";
   function upd(){a.textContent="ⓘ  "+(L[lg()]||L.ar)}
   upd();
 
