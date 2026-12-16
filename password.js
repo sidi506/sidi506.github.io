@@ -1,8 +1,7 @@
-(function(){
+document.addEventListener('DOMContentLoaded',function(){
   var css=document.createElement('style');
   css.textContent=
-  '#pwBtn{position:fixed;left:12px;bottom:84px;z-index:9998;background:#0755D9;color:#fff;border:0;border-radius:20px;padding:8px 14px;font-size:13px;display:none;box-shadow:0 2px 8px rgba(0,0,0,.25)}'+
-  '#pwBox{position:fixed;inset:0;background:rgba(7,21,47,.6);z-index:9999;display:none;align-items:center;justify-content:center;padding:16px}'+
+  '#pwBox{position:fixed;inset:0;background:rgba(7,21,47,.6);z-index:99999;display:none;align-items:center;justify-content:center;padding:16px}'+
   '#pwBox .c{background:#fff;border-radius:16px;padding:18px;width:100%;max-width:340px;direction:rtl;font-family:inherit}'+
   '#pwBox h3{margin:0 0 12px;color:#07152F}'+
   '#pwBox input{width:100%;box-sizing:border-box;padding:10px;margin:5px 0;border:1px solid #ccc;border-radius:8px;font-size:15px}'+
@@ -10,10 +9,6 @@
   '#pwOk{background:#FF7900;color:#fff}#pwNo{background:#eee;margin-right:6px}'+
   '#pwMsg{font-size:13px;margin-top:6px;min-height:18px}';
   document.head.appendChild(css);
-
-  var btn=document.createElement('button');
-  btn.id='pwBtn';btn.textContent='تغيير كلمة المرور';
-  document.body.appendChild(btn);
 
   var box=document.createElement('div');
   box.id='pwBox';
@@ -28,7 +23,12 @@
   function msg(t,ok){var m=document.getElementById('pwMsg');m.textContent=t;m.style.color=ok?'#0a7d3b':'#c00';}
   function close(){box.style.display='none';['pwOld','pwNew','pwNew2'].forEach(function(i){document.getElementById(i).value='';});msg('');}
 
-  btn.onclick=function(){box.style.display='flex';};
+  window.openPasswordBox=async function(){
+    if(window.closeMore){try{window.closeMore();}catch(e){}}
+    var s=await sb.auth.getSession();
+    if(!(s.data&&s.data.session)){alert('سجّل الدخول أولاً');return;}
+    box.style.display='flex';
+  };
   document.getElementById('pwNo').onclick=close;
 
   document.getElementById('pwOk').onclick=async function(){
@@ -51,12 +51,4 @@
       setTimeout(close,1500);
     }catch(e){msg('حدث خطأ، حاول مرة أخرى');}
   };
-
-  function refresh(){
-    sb.auth.getSession().then(function(s){
-      btn.style.display=(s.data&&s.data.session)?'block':'none';
-    });
-  }
-  sb.auth.onAuthStateChange(refresh);
-  refresh();
-})();
+});
